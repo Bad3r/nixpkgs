@@ -32,6 +32,11 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-+08M76VSLYFZjblRMFXg925k0qOzW25By0YyeIOLNo4=";
 
+  patches = [
+    ./hasher-hash-transfers-in-stream.patch
+    ./hasher-fingerprint-current-file.patch
+  ];
+
   subPackages = [ "." ];
 
   nativeBuildInputs = [
