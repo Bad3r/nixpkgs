@@ -25,7 +25,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gnome-keyring";
-  version = "50.0";
+  version = "51.1";
 
   outputs = [
     "out"
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://gnome/sources/gnome-keyring/${lib.versions.major finalAttrs.version}/gnome-keyring-${finalAttrs.version}.tar.xz";
-    hash = "sha256-y9cgYsU8lwK8LEczmRrV8FHKaCiCswkFooKbzxqOzHw=";
+    hash = "sha256-3+etxYdu8GcOfropB3mb27iHXOWLtCCOGlIWm9FqR8o=";
   };
 
   nativeBuildInputs = [
@@ -126,9 +126,6 @@ stdenv.mkDerivation (finalAttrs: {
       # Some stragglers
       lib.licenses.gpl2Plus
     ];
-    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnome" finalAttrs.version // {
-      product = "gnome_keyring";
-    };
     teams = [ lib.teams.gnome ];
     platforms = lib.platforms.linux;
   };
