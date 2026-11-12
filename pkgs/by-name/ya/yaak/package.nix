@@ -11,6 +11,7 @@
   webkitgtk_4_1,
   glib,
   gtk3,
+  libssh2,
   openssl,
   libgit2,
   sqlite,
@@ -20,6 +21,8 @@
   librsvg,
   gdk-pixbuf,
   adwaita-icon-theme,
+  zlib,
+  zstd,
   protobuf,
   perl,
   cacert,
@@ -79,6 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     glib
     gtk3
+    libssh2
     openssl
     libgit2
     sqlite
@@ -88,6 +92,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     librsvg
     gdk-pixbuf
     adwaita-icon-theme
+    zlib
+    zstd
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     webkitgtk_4_1
