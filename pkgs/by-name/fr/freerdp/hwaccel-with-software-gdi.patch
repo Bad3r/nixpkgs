@@ -1,0 +1,44 @@
+Request hardware H.264 decoding regardless of FreeRDP_SoftwareGdi.
+
+Clients that render through the software GDI (Remmina always sets
+FreeRDP_SoftwareGdi) otherwise never reach the FFmpeg hwaccel path. The
+FFmpeg backend still falls back to software when no hardware device opens,
+and ffmpeg.json's useHwDecoder turns it off.
+
+--- a/channels/video/client/video_main.c
++++ b/channels/video/client/video_main.c
+@@ -249,9 +249,7 @@
+ 	VIDEO_PLUGIN* plugin = (VIDEO_PLUGIN*)video->handle;
+ 	WINPR_ASSERT(plugin);
+ 	WINPR_ASSERT(plugin->rdpcontext);
+-	if (!h264_context_set_option(ret->h264, H264_CONTEXT_OPTION_HW_ACCEL,
+-	                             (UINT32)freerdp_settings_get_bool(plugin->rdpcontext->settings,
+-	                                                               FreeRDP_SoftwareGdi) == 0))
++	if (!h264_context_set_option(ret->h264, H264_CONTEXT_OPTION_HW_ACCEL, TRUE))
+ 		goto fail;
+ 	if (!h264_context_reset(ret->h264, width, height))
+ 		goto fail;
+--- a/libfreerdp/gdi/gfx.c
++++ b/libfreerdp/gdi/gfx.c
+@@ -760,9 +760,7 @@
+ 			return ERROR_NOT_ENOUGH_MEMORY;
+ 		}
+ 
+-		if (!h264_context_set_option(surface->h264, H264_CONTEXT_OPTION_HW_ACCEL,
+-		                             (UINT32)freerdp_settings_get_bool(gdi->context->settings,
+-		                                                               FreeRDP_SoftwareGdi) == 0))
++		if (!h264_context_set_option(surface->h264, H264_CONTEXT_OPTION_HW_ACCEL, TRUE))
+ 			return ERROR_INTERNAL_ERROR;
+ 
+ 		if (!h264_context_reset(surface->h264, surface->width, surface->height))
+@@ -854,9 +852,7 @@
+ 			return ERROR_NOT_ENOUGH_MEMORY;
+ 		}
+ 
+-		if (!h264_context_set_option(surface->h264, H264_CONTEXT_OPTION_HW_ACCEL,
+-		                             (UINT32)freerdp_settings_get_bool(gdi->context->settings,
+-		                                                               FreeRDP_SoftwareGdi) == 0))
++		if (!h264_context_set_option(surface->h264, H264_CONTEXT_OPTION_HW_ACCEL, TRUE))
+ 			return ERROR_INTERNAL_ERROR;
+ 		if (!h264_context_reset(surface->h264, surface->width, surface->height))
+ 			return ERROR_INTERNAL_ERROR;

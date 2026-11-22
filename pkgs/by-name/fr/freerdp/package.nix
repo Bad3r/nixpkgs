@@ -13,7 +13,6 @@
   ffmpeg,
   fuse3,
   glib,
-  openh264,
   openssl,
   pcre2,
   pkcs11helper,
@@ -81,6 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-MjfkJKZhVq2Kp4JvUy04CtwXZFslO6RMmOgBTIf4duk=";
   };
 
+  patches = [ ./hwaccel-with-software-gdi.patch ];
+
   postPatch = ''
     # skip NIB file generation on darwin
     substituteInPlace "client/Mac/CMakeLists.txt" "client/Mac/cli/CMakeLists.txt" \
@@ -140,7 +141,6 @@ stdenv.mkDerivation (finalAttrs: {
     libusb1
     libxkbcommon
     libxkbfile
-    openh264
     openssl
     orc
     pcre2
@@ -186,7 +186,8 @@ stdenv.mkDerivation (finalAttrs: {
       WITH_FUSE = stdenv.hostPlatform.isLinux && fuse3 != null;
       WITH_JPEG = libjpeg_turbo != null;
       WITH_KRB5 = libkrb5 != null;
-      WITH_OPENH264 = openh264 != null;
+      # OpenH264 registers ahead of FFmpeg and decodes in software only.
+      WITH_OPENH264 = false;
       WITH_OPUS = libopus != null;
       WITH_OSS = false;
       WITH_MANPAGES = withManPages;
@@ -194,7 +195,7 @@ stdenv.mkDerivation (finalAttrs: {
       WITH_PULSE = libpulseaudio != null;
       WITH_SERVER = buildServer;
       WITH_WEBVIEW = false; # avoid introducing webkit2gtk-4.0
-      WITH_VAAPI = false; # false is recommended by upstream
+      WITH_FFMPEG_HWACCEL = true;
     }
     // lib.filterAttrs (name: value: value) {
       # Only select one
