@@ -1,15 +1,15 @@
 {
-  "version": "1.4.1",
-  "x86_64-linux": {
-    "url": "https://dl.google.com/agy-extensions/releases/linux/agy-acp-server-1.4.1-linux-x86_64.zip",
-    "hash": "sha256-LjcBLOsqXH/HMJtuZZYjT7Y37jxipRmfZdTL53eHE4Q="
-  },
+  "version": "1.5.2",
   "aarch64-linux": {
-    "url": "https://dl.google.com/agy-extensions/releases/linux/agy-acp-server-1.4.1-linux-arm64.zip",
-    "hash": "sha256-YJM2ocl1RUh+Pd1V29FT3A9A9OZTRIbMHF9MDruFwto="
+    "url": "https://dl.google.com/agy-extensions/releases/linux/agy-acp-server-1.5.2-linux-arm64.zip",
+    "hash": "sha256-5yngXvVO8HY+SJAAMkZrR/p8mTnN4lf5O6SUEKtXess="
+  },
+  "x86_64-linux": {
+    "url": "https://dl.google.com/agy-extensions/releases/linux/agy-acp-server-1.5.2-linux-x86_64.zip",
+    "hash": "sha256-md2GEkUIBQEWGde4RHzjdMKJ4AVJ2FV/NnkOHdYlaFI="
   },
   "aarch64-darwin": {
-    "url": "https://dl.google.com/agy-extensions/releases/macos/agy-acp-server-1.4.1-darwin-arm64.zip",
-    "hash": "sha256-+b3WgpGueMONIUHmO8hrhObMe59g9xZSxoQ1p5Q96xc="
+    "url": "https://dl.google.com/agy-extensions/releases/macos/agy-acp-server-1.5.2-darwin-arm64.zip",
+    "hash": "sha256-EjoW1cQKismeIPAaYraN2GD9lrHFKN+46qN8qHM9SEU="
   }
 }
