@@ -1,5 +1,5 @@
 diff --git a/docs/config.md b/docs/config.md
-index 357d6b9..e2b4835 100644
+index c763a87..aa2607a 100644
 --- a/docs/config.md
 +++ b/docs/config.md
 @@ -138,6 +138,12 @@ Requires a terminal that reports focus.
@@ -16,10 +16,10 @@ index 357d6b9..e2b4835 100644
  
  ## typing_indicator.send
 diff --git a/internal/config/config.go b/internal/config/config.go
-index a601713..ccac88e 100644
+index fe41ff3..9294683 100644
 --- a/internal/config/config.go
 +++ b/internal/config/config.go
-@@ -75,6 +75,8 @@ type (
+@@ -74,6 +74,8 @@ type (
  		// Whether to also notify about messages in the open channel while the terminal window is unfocused.
  		// Requires a terminal that reports focus.
  		WhenUnfocused bool `toml:"when_unfocused"`
@@ -46,10 +46,10 @@ index c48fad6..b8841ea 100644
 +	return exec.Command(args[0], args[1:]...), nil
 +}
 diff --git a/internal/ui/chat/state.go b/internal/ui/chat/state.go
-index f27771d..daa89d4 100644
+index bd28b0f..bd15c85 100644
 --- a/internal/ui/chat/state.go
 +++ b/internal/ui/chat/state.go
-@@ -7,6 +7,7 @@ import (
+@@ -8,6 +8,7 @@ import (
  	"github.com/ayn2op/arikawa/v3/gateway"
  	"github.com/ayn2op/arikawa/v3/utils/httputil/httpdriver"
  	"github.com/ayn2op/arikawa/v3/utils/ws"
@@ -57,13 +57,12 @@ index f27771d..daa89d4 100644
  	"github.com/ayn2op/discordo/internal/ui"
  	"github.com/ayn2op/ningen/v3/states/read"
  	"github.com/ayn2op/tview"
-@@ -80,10 +81,31 @@ func (m Model) notify(message gateway.MessageCreateEvent) tview.Cmd {
- 			title += " (#" + channel.Name + ", " + guild.Name + ")"
- 		}
- 
-+		runNotificationCommand(m.cfg)
- 		return tview.Notify(title, content)()
+@@ -72,9 +73,30 @@ func (m Model) notification(message gateway.MessageCreateEvent) tview.Msg {
+ 		return nil
  	}
+ 
++	runNotificationCommand(m.cfg)
+ 	return cmd.Notify{Title: title, Body: content}
  }
  
 +func runNotificationCommand(cfg *config.Config) {
@@ -86,6 +85,6 @@ index f27771d..daa89d4 100644
 +	}()
 +}
 +
- func (m Model) refreshMemberNames(event *gateway.GuildMembersChunkEvent) tview.Cmd {
- 	m.messagesList.InvalidateRendered()
- 	return m.composer.CacheMemberSearch(event)
+ // notificationTitle returns the author of message, followed by its channel and guild for a guild message.
+ func (m Model) notificationTitle(message gateway.MessageCreateEvent) (string, error) {
+ 	title := message.Author.DisplayOrUsername()

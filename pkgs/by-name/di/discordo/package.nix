@@ -12,19 +12,19 @@
 
 buildGo127Module (finalAttrs: {
   pname = "discordo";
-  version = "0-unstable-2026-10-17";
+  version = "0-unstable-2026-11-17";
 
   src = fetchFromGitHub {
     owner = "ayn2op";
     repo = "discordo";
-    rev = "805621bc2e83b4aad48a56ff0e295154813ce285";
-    hash = "sha256-gre/tkSfXRZnNGFCR4zJX8jSkAcceblQmhgujPy3roU=";
+    rev = "976d7584f1a9db706c4304eba0d2b1782ffc4450";
+    hash = "sha256-RlK4+Fq5hfM1YqTRDjd+daHBbuyD3GvuXYeuJehIRSs=";
   };
 
   # https://github.com/ayn2op/discordo/pull/823 removed notifications.sound; this runs a command instead.
   patches = [ ./notifications-command.patch ];
 
-  vendorHash = "sha256-HBBJswzvKeYUE2mq5BwRWFMCBqxpzAnWsjUvoRgQ5t8=";
+  vendorHash = "sha256-7M1jZvuhT58TwcXe78TOuwWh6yRIfmcGgP+2P8ssv2A=";
 
   env.CGO_ENABLED = 1;
 
