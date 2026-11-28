@@ -58,6 +58,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     substituteInPlace crates/openshell-core/src/e2fsprogs.rs \
       --replace-fail '/bin/sleep' '${lib.getExe' coreutils "sleep"}' \
       --replace-fail '/bin/dd' '${lib.getExe' coreutils "dd"}'
+    # z3 5.4.1 can exceed the 5s runtime_parity timeout under parallel test load
+    substituteInPlace crates/openshell-prover/tests/runtime_parity.rs \
+      --replace-fail 'Duration::from_secs(5)' 'Duration::from_secs(30)'
   '';
 
   env = {
