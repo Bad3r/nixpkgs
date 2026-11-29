@@ -7,7 +7,6 @@
   powershell,
   darwin,
   glibcLocales,
-  nix-update-script,
 }:
 buildDotnetModule.override
   {
@@ -25,6 +24,11 @@ buildDotnetModule.override
       repo = "ILSpy";
       tag = "v${finalAttrs.version}";
       hash = "sha256-0QxVGaWfAfArHHqW8zmPAFHu7X3MmHVLEgDwqF4KS9w=";
+      # this isn't deterministic: https://github.com/NixOS/nixpkgs/issues/8567
+      # figure out a way to do this using https://github.com/NixOS/nixpkgs/pull/465497
+      # required for full version to be set properly
+      # leaveDotGit = true;
+      # deepClone = true;
     };
 
     nativeBuildInputs = [
@@ -38,17 +42,44 @@ buildDotnetModule.override
     # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
     env.LOCALE_ARCHIVE = lib.optionalString stdenvNoCC.hostPlatform.isLinux "${glibcLocales}/lib/locale/locale-archive";
 
-    dotnet-sdk = dotnetCorePackages.sdk_11_0;
-    dotnet-runtime = dotnetCorePackages.runtime_10_0;
-    # Nixpkgs restores one runtime ID at a time, while upstream locks several.
-    dotnetRestoreFlags = [ "--force-evaluate" ];
+    dotnet-sdk =
+      with dotnetCorePackages;
+      combinePackages [
+        sdk_10_0
+        sdk_11_0
+      ];
+
+    dotnet-runtime =
+      with dotnetCorePackages;
+      combinePackages [
+        runtime_10_0
+        runtime_11_0
+      ];
 
     projectFile = "ICSharpCode.ILSpyCmd/ICSharpCode.ILSpyCmd.csproj";
     nugetDeps = ./deps.json;
-    passthru.updateScript = nix-update-script { };
 
     # see: https://github.com/tunnelvisionlabs/ReferenceAssemblyAnnotator/issues/94
     linkNugetPackages = true;
+
+    # see: https://github.com/NixOS/nixpkgs/issues/454432
+    dotnetRestoreFlags = [ "--force-evaluate" ];
+
+    testProjectFile = "ICSharpCode.ILSpyCmd.Tests/ICSharpCode.ILSpyCmd.Tests.csproj";
+
+    # https://github.com/NixOS/nixpkgs/issues/574244
+    # The current dotnetCheckPhase does not support Microsoft.Testing.Platform tests
+    # The following flags get passed through to the test binary and cause it to error
+    # Remove them for now until the hook is updated to add support.
+    postBuild = ''
+      eval "$(declare -f dotnetCheckPhase | sed \
+          -e 's|--logger "console;verbosity=normal"||' \
+          -e 's|-maxcpucount:"\$maxCpuFlag"||')"
+    '';
+
+    # due to the comments above in fetchFromGitHub, tests are now broken
+    # reenable them when that's fixed
+    # doCheck = true;
 
     meta = {
       description = "Tool for decompiling .NET assemblies and generating portable PDBs";
@@ -61,6 +92,11 @@ buildDotnetModule.override
         mspl
         asl20
       ];
+      platforms = [
+        "aarch64-linux"
+        "x86_64-linux"
+        "aarch64-darwin"
+      ];
       sourceProvenance = with lib.sourceTypes; [
         fromSource
         binaryBytecode
@@ -68,7 +104,6 @@ buildDotnetModule.override
       maintainers = with lib.maintainers; [
         emilytrau
         tbaldwin
-        bad3r
       ];
     };
   })

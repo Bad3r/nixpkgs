@@ -6,6 +6,8 @@
   openai,
   pandas,
   poetry-core,
+  openai,
+  pandas,
 }:
 
 buildPythonPackage rec {

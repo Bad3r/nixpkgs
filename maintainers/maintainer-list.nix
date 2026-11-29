@@ -5202,6 +5202,11 @@
     githubId = 1774239;
     name = "Charlie Egan";
   };
+  charlieprm88 = {
+    github = "CharliePrm88";
+    githubId = 8375868;
+    name = "Stefano Ponzi";
+  };
   charludo = {
     email = "github@charlotteharludo.com";
     github = "charludo";
@@ -10430,6 +10435,12 @@
     githubId = 65962770;
     name = "Gaurav Ghodinde";
   };
+  gautema = {
+    email = "gaute.magnussen@gmail.com";
+    github = "gautema";
+    githubId = 141108;
+    name = "Gaute Magnussen";
+  };
   gavin = {
     email = "gavin.rogers@holo.host";
     github = "gavinrogers";
@@ -11124,6 +11135,12 @@
     githubId = 343415;
     name = "Greg Roodt";
   };
+  grubmeshi = {
+    email = "agrub@meshcloud.io";
+    github = "grubmeshi";
+    githubId = 247164247;
+    name = "Andreas Grub";
+  };
   gruve-p = {
     email = "groestlcoin@gmail.com";
     github = "gruve-p";
@@ -11260,6 +11277,11 @@
     name = "Gavin Zhao";
     github = "GZGavinZhao";
     githubId = 74938940;
+  };
+  h-yuqi = {
+    name = "Yuqi Huang";
+    github = "h-yuqi";
+    githubId = 62862318;
   };
   h0nIg = {
     name = "Hans-Joachim Kliemeck";
@@ -13253,6 +13275,12 @@
     githubId = 106266438;
     name = "Jason Crevier";
   };
+  jasonfen = {
+    email = "jasonfen@gmail.com";
+    github = "jasonfen";
+    githubId = 20525926;
+    name = "jasonfen";
+  };
   jasonodoom = {
     email = "jasonodoom@riseup.net";
     github = "jasonodoom";
@@ -14137,6 +14165,12 @@
     github = "JosephSalisbury";
     githubId = 297653;
     name = "Joe Salisbury";
+  };
+  Joey574 = {
+    email = "joeysoroka@outlook.com";
+    github = "Joey574";
+    githubId = 90403963;
+    name = "Joey Soroka";
   };
   johannwagner = {
     email = "nix@wagner.digital";
@@ -19713,7 +19747,7 @@
   };
   mio = {
     name = "Mio";
-    email = "mio@mio19.uk";
+    email = "mio-aotearoa@mio19.uk";
     github = "mio-aotearoa";
     githubId = 57285379;
   };
@@ -21064,6 +21098,11 @@
     githubId = 70575593;
     name = "Nikita Denissov";
   };
+  ndgigliotti = {
+    github = "ndgigliotti";
+    githubId = 12902796;
+    name = "Nicholas Gigliotti";
+  };
   ndl = {
     email = "ndl@endl.ch";
     github = "ndl";
@@ -21763,6 +21802,12 @@
     github = "nmoya";
     githubId = 1767648;
     name = "Nikolas Moya";
+  };
+  no-mood = {
+    email = "mood.dev@pm.me";
+    github = "no-mood";
+    githubId = 74420740;
+    name = "mood";
   };
   noaccos = {
     name = "Francesco Noacco";
@@ -30887,6 +30932,11 @@
     githubId = 1057789;
     matrix = "@typedrat:thisratis.gay";
   };
+  typeparameter = {
+    name = "Drew Davis";
+    github = "typeparameter";
+    githubId = 9686215;
+  };
   typetetris = {
     email = "ericwolf42@mail.com";
     github = "typetetris";
@@ -32771,6 +32821,11 @@
     email = "yanganto@gmail.com";
     github = "yanganto";
     githubId = 10803111;
+  };
+  yanmaani = {
+    github = "yanmaani";
+    githubId = 68476452;
+    name = "Yanmaani";
   };
   yannham = {
     github = "yannham";
