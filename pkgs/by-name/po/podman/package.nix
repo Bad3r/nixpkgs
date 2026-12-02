@@ -36,11 +36,10 @@
   writableTmpDirAsHomeHook,
   coreutils,
   runtimeShell,
-  fetchpatch,
 }:
 buildGoModule (finalAttrs: {
   pname = "podman";
-  version = "6.1.4";
+  version = "6.2.1";
 
   __structuredAttrs = true;
 
@@ -48,7 +47,7 @@ buildGoModule (finalAttrs: {
     owner = "podman-container-tools";
     repo = "podman";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RTPxNoKRqFGDFEYHUwPbsNAAZqNfBXbetfphxrwn6eM=";
+    hash = "sha256-MERd0C+mzdw7BXK9b2yppe12CtwA7LhDGj05eMs0/NE=";
   };
 
   patches = [
@@ -62,13 +61,6 @@ buildGoModule (finalAttrs: {
     # keeps 8.8.8.8 out of containers whose DNS goes through the pasta or slirp4netns forwarder
     # https://github.com/podman-container-tools/container-libs/issues/43
     ./resolvconf-skip-default-dns-with-forwarder.patch
-    # Fix `podman completion` in the build sandbox
-    # https://github.com/podman-container-tools/podman/pull/29832
-    (fetchpatch {
-      name = "fix-podman-completion.patch";
-      url = "https://github.com/podman-container-tools/podman/commit/7cef788844bdaae01ca672a55698d40428644eb4.patch";
-      hash = "sha256-CAECXYRFyOF4aIc9qIZQceiz5vE/gFGyitjPI48IhYU=";
-    })
   ];
 
   vendorHash = null;
