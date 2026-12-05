@@ -11721,6 +11721,11 @@
     githubId = 36509362;
     name = "Henri Spriet";
   };
+  henryde = {
+    github = "henryde";
+    githubId = 38420038;
+    name = "Henry Dettmer";
+  };
   henrytill = {
     email = "henrytill@gmail.com";
     github = "henrytill";
@@ -12697,6 +12702,12 @@
     github = "io12";
     githubId = 7348004;
     name = "Benjamin Levy";
+  };
+  iofq = {
+    github = "iofq";
+    githubId = 38452426;
+    name = "iofq";
+    email = "iofq@10110110.xyz";
   };
   iogamaster = {
     email = "iogamastercode+nixpkgs@gmail.com";
@@ -17385,6 +17396,12 @@
     github = "LongerHV";
     githubId = 46924944;
   };
+  lonnywong = {
+    email = "lonnywong@qq.com";
+    name = "Lonny Wong";
+    github = "lonnywong";
+    githubId = 20320324;
+  };
   lonyelon = {
     email = "sergio@lony.xyz";
     name = "Sergio Miguéns Iglesias";
@@ -18232,6 +18249,11 @@
     github = "malbarbo";
     githubId = 1678126;
     name = "Marco A L Barbosa";
+  };
+  malhussan = {
+    github = "malhussan";
+    githubId = 30862222;
+    name = "Mohammad Alhussan";
   };
   malik = {
     name = "Malik";
