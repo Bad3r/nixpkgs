@@ -225,6 +225,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.optionalString stdenv.hostPlatform.isLinux ''
       addDriverRunpath $out/lib/lib*.so
       addDriverRunpath $out/lib/obs-modules/core/*.so
+      # obs-nvenc-test, the probe that obs-nvenc.so runs, dlopens libnvidia-encode.so.1 itself.
+      addDriverRunpath $out/bin/.obs-nvenc-test-wrapped
     '')
 
     (lib.optionalString browserSupport ''
