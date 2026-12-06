@@ -82,5 +82,6 @@ stdenv.mkDerivation rec {
       PlushBeaver
     ];
     platforms = lib.platforms.unix;
+    mainProgram = "msiextract";
   };
 }
