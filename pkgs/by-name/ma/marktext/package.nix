@@ -24,13 +24,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "marktext";
-  version = "0.19.1";
+  version = "0.24.0";
 
   src = fetchFromGitHub {
     owner = "marktext";
     repo = "marktext";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-i1CjwRndcDUNpoMUPZ9U2TI/OsSX/WH8zXgEMHy338k=";
+    hash = "sha256-yosFNzf0PUUWejLftYw2bxohp94rn4Oi0edZO+6kDmw=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     fetcherVersion = 4;
     pnpmInstallFlags = [ "--no-frozen-lockfile" ];
-    hash = "sha256-PNFWviNG77Bfs0R08jCUDVQ/1O/1Q82iLWK+2tYLHg0=";
+    hash = "sha256-fJuUqWK6G3zOnXFwIgBmyT+CiEHXSUNAJndNu9zovSw=";
   };
 
   nativeBuildInputs = [
@@ -63,17 +63,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
 
-  # Patch i18n.ts before building
   postPatch = ''
-    # Fix static/locales folder location
-    substituteInPlace packages/desktop/src/common/i18n.ts \
+    # Electron's own resources directory has no static/; the asar carries it
+    substituteInPlace packages/desktop/src/main/globalSetting.ts \
       --replace-fail \
-        "process.resourcesPath, 'static', 'locales'" \
-        "__dirname, '..', '..', 'static', 'locales'"
+        "app.isPackaged ? process.resourcesPath : app.getAppPath()" \
+        "app.getAppPath()"
   '';
 
   buildPhase = ''
     runHook preBuild
+
+    # electron-builder flips fuses in the copied binary, so the dist must be writable
+    cp -r ${electron.dist} electron-dist
+    chmod -R u+w electron-dist
 
     # Need for electron-rebuild
     export npm_config_nodedir=${nodejs}
@@ -90,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
       --dir \
       --projectDir packages/desktop \
       --config electron-builder.yml \
-      -c.electronDist=${electron.dist} \
+      -c.electronDist=$PWD/electron-dist \
       -c.electronVersion=${electron.version}
 
     # Inject static folder into the asar
