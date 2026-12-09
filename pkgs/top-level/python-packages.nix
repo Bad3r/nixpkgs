@@ -686,8 +686,6 @@ self: super: with self; {
 
   airtouch5py = callPackage ../development/python-modules/airtouch5py { };
 
-  aiscot = callPackage ../development/python-modules/aiscot { };
-
   aistore = callPackage ../development/python-modules/aistore { };
 
   aistudio-sdk = callPackage ../development/python-modules/aistudio-sdk { };
@@ -3513,6 +3511,8 @@ self: super: with self; {
 
   colcon-parallel-executor = callPackage ../development/python-modules/colcon-parallel-executor { };
 
+  colcon-pkg-config = callPackage ../development/python-modules/colcon-pkg-config { };
+
   colcon-python-setup-py = callPackage ../development/python-modules/colcon-python-setup-py { };
 
   colcon-recursive-crawl = callPackage ../development/python-modules/colcon-recursive-crawl { };
@@ -3795,6 +3795,8 @@ self: super: with self; {
 
   corsair-scan = callPackage ../development/python-modules/corsair-scan { };
 
+  corvid-solver = callPackage ../development/python-modules/corvid-solver { };
+
   cose = callPackage ../development/python-modules/cose { };
 
   cot = callPackage ../development/python-modules/cot { inherit (pkgs) qemu; };
@@ -4047,7 +4049,7 @@ self: super: with self; {
 
   cycler = callPackage ../development/python-modules/cycler { };
 
-  cyclonedds-python = callPackage ../development/python-modules/cyclonedds-python { };
+  cyclonedds = callPackage ../development/python-modules/cyclonedds { inherit (pkgs) cyclonedds; };
 
   cyclonedx-python-lib = callPackage ../development/python-modules/cyclonedx-python-lib { };
 
@@ -5651,9 +5653,13 @@ self: super: with self; {
 
   embreex = callPackage ../development/python-modules/embreex { };
 
+  emcad = callPackage ../development/python-modules/emcad { };
+
   emcee = callPackage ../development/python-modules/emcee { };
 
   emerge = callPackage ../development/python-modules/emerge { };
+
+  emerge-aasds = callPackage ../development/python-modules/emerge-aasds { };
 
   emmiai-noether = callPackage ../development/python-modules/emmiai-noether { };
 
@@ -6566,6 +6572,8 @@ self: super: with self; {
   flyingsquid = callPackage ../development/python-modules/flyingsquid { };
 
   flynt = callPackage ../development/python-modules/flynt { };
+
+  fmd-api = callPackage ../development/python-modules/fmd-api { };
 
   fmpy = callPackage ../development/python-modules/fmpy { };
 
@@ -19098,6 +19106,8 @@ self: super: with self; {
 
   scikit-tda = callPackage ../development/python-modules/scikit-tda { };
 
+  scikit-umfpack = callPackage ../development/python-modules/scikit-umfpack { };
+
   scikits-odes = callPackage ../development/python-modules/scikits-odes { };
 
   scikits-odes-core = callPackage ../development/python-modules/scikits-odes-core { };
@@ -19940,6 +19950,8 @@ self: super: with self; {
   sparse = callPackage ../development/python-modules/sparse { };
 
   sparsediffpy = callPackage ../development/python-modules/sparsediffpy { };
+
+  sparta-solver = callPackage ../development/python-modules/sparta-solver { };
 
   spatial-image = callPackage ../development/python-modules/spatial-image { };
 

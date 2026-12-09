@@ -1291,7 +1291,7 @@ with pkgs;
 
   fedora-backgrounds = recurseIntoAttrs (callPackage ../data/misc/fedora-backgrounds { });
 
-  coconut = with python312Packages; toPythonApplication coconut;
+  coconut = with python313Packages; toPythonApplication coconut;
 
   corsair = with python3Packages; toPythonApplication corsair-scan;
 
@@ -3468,14 +3468,10 @@ with pkgs;
         jdk = jdk25;
         jdkOnBuild = buildPackages.jdk25;
       };
-      jre27_minimal =
-        (callPackage ../development/compilers/openjdk/jre.nix {
-          jdk = jdk27;
-          jdkOnBuild = buildPackages.jdk27;
-        }).overrideAttrs
-          {
-            __structuredAttrs = true;
-          };
+      jre27_minimal = callPackage ../development/compilers/openjdk/jre.nix {
+        jdk = jdk27;
+        jdkOnBuild = buildPackages.jdk27;
+      };
       jre_minimal = callPackage ../development/compilers/openjdk/jre.nix {
         jdkOnBuild = buildPackages.jdk;
       };
@@ -4980,6 +4976,7 @@ with pkgs;
     boost190
     boost191
     boost192
+    boost193
     ;
 
   boost = boost191;
@@ -7898,10 +7895,6 @@ with pkgs;
     extraPoliciesFiles = [
       "${librewolf-bin-unwrapped}/lib/librewolf-bin-${librewolf-bin-unwrapped.version}/distribution/extra-policies.json"
     ];
-  };
-
-  floorp-bin = wrapFirefox floorp-bin-unwrapped {
-    pname = "floorp-bin";
   };
 
   inherit
