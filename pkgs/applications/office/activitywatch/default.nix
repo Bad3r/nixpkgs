@@ -18,12 +18,12 @@
 }:
 
 let
-  version = "0.14.3";
+  version = "0.14.2";
   sources = fetchFromGitHub {
     owner = "ActivityWatch";
     repo = "activitywatch";
     rev = "v${version}";
-    hash = "sha256-WKtEVS6FFPppF61rpkBQE/9UhOZslwLlzkDpdr/gJDI=";
+    hash = "sha256-lAE9pTC9tGB0mIuYOPcsWyv66aOov/5uA8QblvmlrOw=";
     fetchSubmodules = true;
   };
 in

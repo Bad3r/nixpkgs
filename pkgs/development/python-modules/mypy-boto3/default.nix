@@ -95,8 +95,8 @@ in
       "sha256-QIHBuNdoUxZSMRWmkCjPFXSxHzx1/3n1ppOTkXSoT4A=";
 
   mypy-boto3-appfabric =
-    buildMypyBoto3Package "appfabric" "1.44.0"
-      "sha256-rNsoHTotxumn5u2Ea+0cF/BX1UD3SxEZdPcYWezjQpY=";
+    buildMypyBoto3Package "appfabric" "1.44.19"
+      "sha256-99FpDJW+31rzVl6uUuunf6hQjlpIdmog66D9bGsPaPs=";
 
   mypy-boto3-appflow =
     buildMypyBoto3Package "appflow" "1.44.0"
@@ -111,8 +111,8 @@ in
       "sha256-miQu4Y6egWNXvI57OPxk2T069LxQcEOkedIWJ//LQG8=";
 
   mypy-boto3-application-insights =
-    buildMypyBoto3Package "application-insights" "1.44.0"
-      "sha256-BTGmejwvF15bk7FXy+dtED23PFgFspFLsFcdFggsXL8=";
+    buildMypyBoto3Package "application-insights" "1.44.19"
+      "sha256-6sE6rT/6BWlHVjf6qDtZg9mbWpu9r3qCCOuPjH748mA=";
 
   mypy-boto3-applicationcostprofiler =
     buildMypyBoto3Package "applicationcostprofiler" "1.44.0"
@@ -203,8 +203,8 @@ in
       "sha256-r0bGqPNHTuDUOPXGRpOCmNTnWwK4C1o0nyZEtPnMPTM=";
 
   mypy-boto3-chime-sdk-voice =
-    buildMypyBoto3Package "chime-sdk-voice" "1.44.0"
-      "sha256-nvEcTYzI6seVmTfUEwftmeDR2Dd3EdFSc1/A2Wp9AjM=";
+    buildMypyBoto3Package "chime-sdk-voice" "1.44.20"
+      "sha256-r3m/s94P+Y3OpBY6bHXvJjgewa3oB1H8X3NfcDHjfGw=";
 
   mypy-boto3-cleanrooms =
     buildMypyBoto3Package "cleanrooms" "1.44.6"
@@ -235,8 +235,8 @@ in
       "sha256-AJqAYFWEDK4sI0seK+uF1mpDfuyqOt91iV9sonDbmlM=";
 
   mypy-boto3-cloudhsmv2 =
-    buildMypyBoto3Package "cloudhsmv2" "1.44.1"
-      "sha256-ZlXTZ8WGgJ5tQNpMIsCt0kvCvEmBw8rU0HqfjoF1OsA=";
+    buildMypyBoto3Package "cloudhsmv2" "1.44.20"
+      "sha256-qxejcOwtTcNp3SV297zg2Q29W/vf7oDC2RX9wL/Ww9A=";
 
   mypy-boto3-cloudsearch =
     buildMypyBoto3Package "cloudsearch" "1.44.0"
@@ -335,8 +335,8 @@ in
       "sha256-/2LcLw4BMuZiq3tkMOhBYreupKRyPKW9p2clPd9cPL8=";
 
   mypy-boto3-connect =
-    buildMypyBoto3Package "connect" "1.44.15"
-      "sha256-Z5Ta0wM37q4FNWJ60onFmlrQlrlCLZZDcY3GrboKIoY=";
+    buildMypyBoto3Package "connect" "1.44.20"
+      "sha256-n0520kYnWaSloBpS7Ep6cryzR8WWZOeeQjefv/45a5E=";
 
   mypy-boto3-connect-contact-lens =
     buildMypyBoto3Package "connect-contact-lens" "1.44.5"
@@ -363,8 +363,8 @@ in
       "sha256-bSi5O0X+E8QhoKlKkT4CMOlmcc/SGlzxFxSwgmf4Raw=";
 
   mypy-boto3-customer-profiles =
-    buildMypyBoto3Package "customer-profiles" "1.44.15"
-      "sha256-usvPsftDAhnQTZ48UKRk/uECF71ZgRzBC2F2ik9avC8=";
+    buildMypyBoto3Package "customer-profiles" "1.44.19"
+      "sha256-/AZI6xkJoiE/XkhTkA575AlHuVUl1nZRKh85Zc9vhsA=";
 
   mypy-boto3-databrew =
     buildMypyBoto3Package "databrew" "1.44.0"
@@ -463,8 +463,8 @@ in
       "sha256-4Woiku3kxnC6lS1WiPa1GEGj833ltO+S44kXG1/vbfk=";
 
   mypy-boto3-efs =
-    buildMypyBoto3Package "efs" "1.44.14"
-      "sha256-injCHoUrsWs6ugMngUVqzqPCxJcSa0iFPLITI5YEbI4=";
+    buildMypyBoto3Package "efs" "1.44.19"
+      "sha256-j0g+9OE1tK38IyptINdZ2V/UK8uOnfpBmq/j0pGhhSo=";
 
   mypy-boto3-eks =
     buildMypyBoto3Package "eks" "1.44.17"
@@ -586,8 +586,8 @@ in
       "sha256-l0ldyKL0+O+TJt+Zy6ya+YWkvqrEknp7+tXgCP8nqt8=";
 
   mypy-boto3-groundstation =
-    buildMypyBoto3Package "groundstation" "1.44.0"
-      "sha256-jrDKEzVbWw7yMV42xcFga9AiFvpFnGWSMWptsLUZUG8=";
+    buildMypyBoto3Package "groundstation" "1.44.20"
+      "sha256-LDDeNLyITl/vrPEQcecZJl84VY2P0Frddn1Txd8DTFs=";
 
   mypy-boto3-guardduty =
     buildMypyBoto3Package "guardduty" "1.44.2"
@@ -602,8 +602,8 @@ in
       "sha256-3ebU3awqDP7MC30zPAQrzf1nR6IK80K+b1kUum6HcG0=";
 
   mypy-boto3-iam =
-    buildMypyBoto3Package "iam" "1.44.17"
-      "sha256-lHQtqiRtDsPVIgBIv3qWRo3fRFEF50FQIgG+ySMoSuw=";
+    buildMypyBoto3Package "iam" "1.44.20"
+      "sha256-keqGCkc6a/f/ZnLdGwkp/qairPn42zMbp0Tvi6VvEw8=";
 
   mypy-boto3-identitystore =
     buildMypyBoto3Package "identitystore" "1.44.1"
@@ -842,8 +842,8 @@ in
       "sha256-3JN60coiVuF9QxziPv4QpSGpPCvZywiP6TnL1ent6BI=";
 
   mypy-boto3-marketplace-catalog =
-    buildMypyBoto3Package "marketplace-catalog" "1.44.7"
-      "sha256-Bnnww8Gx8vpwbi8RsX3fs9Bhk9PVJf9/EMksVNHwq1E=";
+    buildMypyBoto3Package "marketplace-catalog" "1.44.19"
+      "sha256-HXGVrErmoUSf/7TicjZgKRsalI1iFKudeB3UWuahqao=";
 
   mypy-boto3-marketplace-entitlement =
     buildMypyBoto3Package "marketplace-entitlement" "1.44.0"
@@ -862,8 +862,8 @@ in
       "sha256-lLC6zPtzuSf7AGFLQepf9GnXhAGfwesip0B+jcAA6gE=";
 
   mypy-boto3-medialive =
-    buildMypyBoto3Package "medialive" "1.44.8"
-      "sha256-tWmIHptTmYND2+ueVGZOHsK5V7Rrcqk6HiXmI+miBNM=";
+    buildMypyBoto3Package "medialive" "1.44.19"
+      "sha256-mJ6viQAVzq7+Co3DehYSHUo7u7CFu8ePvQG6M5+rHLI=";
 
   mypy-boto3-mediapackage =
     buildMypyBoto3Package "mediapackage" "1.44.0"
@@ -890,8 +890,8 @@ in
       "sha256-zjNA1ftNr49t6SSEzTWTH0A6ILIkQ8TpiVSsXEbbbZA=";
 
   mypy-boto3-medical-imaging =
-    buildMypyBoto3Package "medical-imaging" "1.44.0"
-      "sha256-kfGcRhjZVxI+uzANt80hKJS3fWJ0wLzIq4GYCLO2t0M=";
+    buildMypyBoto3Package "medical-imaging" "1.44.19"
+      "sha256-ySWXg8DefdHY8Q+1gg0oMbxhHFeOkjQQJv7NusCWhUo=";
 
   mypy-boto3-memorydb =
     buildMypyBoto3Package "memorydb" "1.44.1"
@@ -982,8 +982,8 @@ in
       "sha256-JEuEjo0htTuDCZx2nNJK2Zq59oSUqkMf4BrNamerfVk=";
 
   mypy-boto3-organizations =
-    buildMypyBoto3Package "organizations" "1.44.3"
-      "sha256-uhLN9Qf9tFcsxNtVkBVlmN1rRwKxYNO7vWmL4WXF1Hk=";
+    buildMypyBoto3Package "organizations" "1.44.20"
+      "sha256-lanJDQwCenJ9hguiqxDrrkbYfH8vhutwwCfCQ3WeZT0=";
 
   mypy-boto3-osis =
     buildMypyBoto3Package "osis" "1.44.0"
@@ -1070,8 +1070,8 @@ in
       "sha256-YrrEKl3aGz//5Z5JGapHhWtk6hBXQ4cuRQmLqGYztzg=";
 
   mypy-boto3-quicksight =
-    buildMypyBoto3Package "quicksight" "1.44.15"
-      "sha256-wjx9/91I3xpyWnBMGCPTmrVSXHLRzUDQHlCp9gfm3p0=";
+    buildMypyBoto3Package "quicksight" "1.44.19"
+      "sha256-vvRpgW0xdi8x8ThcqrBl2Ik4Q44q1VO6/g897YSZMCc=";
 
   mypy-boto3-ram =
     buildMypyBoto3Package "ram" "1.44.0"
@@ -1094,8 +1094,8 @@ in
       "sha256-stjZd98wlINGz2fjIIFwruShPAV05b9q3V+rLcTC/Cs=";
 
   mypy-boto3-redshift-data =
-    buildMypyBoto3Package "redshift-data" "1.44.0"
-      "sha256-Xv2IMNTewEKU+ORort8seIq9iaN1rGvoaRhWPEo34u0=";
+    buildMypyBoto3Package "redshift-data" "1.44.20"
+      "sha256-9sx37k6+EzqtqoAlyCuKKu2pjUVItifhuK9+n8bpeMA=";
 
   mypy-boto3-redshift-serverless =
     buildMypyBoto3Package "redshift-serverless" "1.44.17"
@@ -1170,8 +1170,8 @@ in
       "sha256-K1NDjbl3sfaZA+x8upUQkEfojgK0Ig556B+Ixo7wYjQ=";
 
   mypy-boto3-sagemaker =
-    buildMypyBoto3Package "sagemaker" "1.44.15"
-      "sha256-XLI4A4Cm0ld7ups04EHIGZhHAhxUayp9MZuzMQSdWnc=";
+    buildMypyBoto3Package "sagemaker" "1.44.20"
+      "sha256-rX+3gO5IpG/mu/MugbkALjdLLiL+7aoJhCT31mAkfuk=";
 
   mypy-boto3-sagemaker-a2i-runtime =
     buildMypyBoto3Package "sagemaker-a2i-runtime" "1.44.0"
@@ -1322,12 +1322,12 @@ in
       "sha256-NHuisoBr97bgHPpdco4A5M6vH0Rwi8J/IjJ2jROhpAI=";
 
   mypy-boto3-storagegateway =
-    buildMypyBoto3Package "storagegateway" "1.44.0"
-      "sha256-WlOyKZoXsncOjsoSVckNkR1xeRf0Ff7NiYYTpyCbs6E=";
+    buildMypyBoto3Package "storagegateway" "1.44.20"
+      "sha256-bgVVnPSYEtiNPfPfeaDJQ9mYCis4q9rtjFbSicNMaus=";
 
   mypy-boto3-sts =
-    buildMypyBoto3Package "sts" "1.44.17"
-      "sha256-Omk1nofDpFH01bxg0OF76+42wcnI3m+OdGuBXc69YtI=";
+    buildMypyBoto3Package "sts" "1.44.20"
+      "sha256-GifkPS4zwPppAaSAvphLbTSgERtqgLsp4HeV4p7wWSc=";
 
   mypy-boto3-support =
     buildMypyBoto3Package "support" "1.44.6"
@@ -1422,8 +1422,8 @@ in
       "sha256-OmwRbATIB6dG3GsZRb3pMrcv2xXbcoxSLqFVXgRLoAc=";
 
   mypy-boto3-workspaces =
-    buildMypyBoto3Package "workspaces" "1.44.14"
-      "sha256-DjKHNO7RpQt8E9QSR2b/hZ4plpT32fOZWSyHY0FmElM=";
+    buildMypyBoto3Package "workspaces" "1.44.20"
+      "sha256-/ChNQA2OlznNXPY4T7q/g67Q6s9nWTIMbjwcJJA258s=";
 
   mypy-boto3-workspaces-web =
     buildMypyBoto3Package "workspaces-web" "1.44.0"

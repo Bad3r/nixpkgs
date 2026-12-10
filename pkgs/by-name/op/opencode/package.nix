@@ -1,4 +1,5 @@
 {
+  alsa-lib,
   lib,
   stdenv,
   bun,
@@ -6,6 +7,7 @@
   fetchFromGitHub,
   installShellFiles,
   libxcb,
+  libpulseaudio,
   makeBinaryWrapper,
   models-dev,
   nodejs,
@@ -71,7 +73,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "opencode";
-  version = "2.4.4";
+  version = "2.4.5";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -80,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "anomalyco";
     repo = "opencode";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EmFXHFviCxOLNTcOCof6dlLUsSCjni2cu1Ecf21TR5g=";
+    hash = "sha256-PnQXm5mhKi014TBzIMDoiueihZO8Sk7FoP2S3Vlqk44=";
   };
 
   postPatch =
@@ -99,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   bunDeps = fetchBunDeps {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-y19IvIqn+hOXavpWOqoYH7v9nMOAesw4vLFhaF2anzw=";
+    hash = "sha256-7AST5zFsGU56SrbnHFiynNE1qPffuaKItPpu44npGUU=";
   };
 
   nativeBuildInputs = [
@@ -148,7 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preBuild
 
     cd ./packages/cli
-    bun --bun ./script/build.ts --single --skip-install
+    bun --bun ./script/build.ts --single --skip-install --skip-ripgrep
     bun --bun ./script/schema.ts cli.json
     bun --bun ../schema/script/config-schema.ts config.json
 
@@ -172,6 +174,12 @@ stdenv.mkDerivation (finalAttrs: {
         lib.makeLibraryPath [
           stdenv.cc.cc
           wayland
+          # OpenTUI's audio engine enables only the ALSA and PulseAudio
+          # miniaudio backends on Linux, and both are loaded at runtime with
+          # dlopen. Without them the engine fails to initialise and every
+          # attention sound is silently dropped.
+          alsa-lib
+          libpulseaudio
           # OpenTUI dlopens libxcb for its X11 clipboard fallback when the
           # Wayland compositor does not expose a data-control protocol
           # (e.g. GNOME/Mutter).

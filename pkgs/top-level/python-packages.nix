@@ -500,8 +500,6 @@ self: super: with self; {
 
   aiopnsense = callPackage ../development/python-modules/aiopnsense { };
 
-  aiopowerwall = callPackage ../development/python-modules/aiopowerwall { };
-
   aioprocessing = callPackage ../development/python-modules/aioprocessing { };
 
   aioprometheus = callPackage ../development/python-modules/aioprometheus { };
@@ -3522,6 +3520,10 @@ self: super: with self; {
       { };
 
   colcon-test-result = callPackage ../development/python-modules/colcon-test-result { };
+
+  colcon-top-level-workspace =
+    callPackage ../development/python-modules/colcon-top-level-workspace
+      { };
 
   colcon-zsh = callPackage ../development/python-modules/colcon-zsh { };
 
@@ -10678,6 +10680,8 @@ self: super: with self; {
 
   mailmanclient = callPackage ../development/python-modules/mailmanclient { };
 
+  mailmerge = callPackage ../development/python-modules/mailmerge { };
+
   mailsuite = callPackage ../development/python-modules/mailsuite { };
 
   maison = callPackage ../development/python-modules/maison { };
@@ -14379,6 +14383,12 @@ self: super: with self; {
   propcache = callPackage ../development/python-modules/propcache { };
 
   properdocs = callPackage ../development/python-modules/properdocs { };
+
+  properdocs-theme-mkdocs = callPackage ../development/python-modules/properdocs-theme-mkdocs { };
+
+  properdocs-theme-readthedocs =
+    callPackage ../development/python-modules/properdocs-theme-readthedocs
+      { };
 
   property-cached = callPackage ../development/python-modules/property-cached { };
 
@@ -19807,9 +19817,9 @@ self: super: with self; {
 
   snowballstemmer = callPackage ../development/python-modules/snowballstemmer { };
 
-  snowflake-connector-python =
-    callPackage ../development/python-modules/snowflake-connector-python
-      { };
+  snowflake-connector-python = callPackage ../development/python-modules/snowflake-connector-python {
+    protoc = pkgs.protobuf;
+  };
 
   snowflake-core = callPackage ../development/python-modules/snowflake-core { };
 
@@ -21155,6 +21165,10 @@ self: super: with self; {
   thttp = callPackage ../development/python-modules/thttp { };
 
   tianshou = callPackage ../development/python-modules/tianshou { };
+
+  tibs = callPackage ../development/python-modules/tibs {
+    inherit (pkgs) zstd;
+  };
 
   tidalapi = callPackage ../development/python-modules/tidalapi { };
 
