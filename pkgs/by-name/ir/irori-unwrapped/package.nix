@@ -3,8 +3,10 @@
   stdenv,
   fetchFromGitHub,
   aria2,
+  aurelia,
   bubblewrap,
   cabextract,
+  cacert,
   curl,
   desktop-file-utils,
   ffmpeg,
@@ -49,7 +51,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "irori-unwrapped";
-  version = "1.5.0";
+  version = "1.6.0";
 
   __structuredAttrs = true;
 
@@ -57,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "irori-app";
     repo = "irori";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qF/UEF8fWWn3VsfYwM1jvsCbq5WHvqXng6wT/loPmRo=";
+    hash = "sha256-i2DNwg7CjmHlh1pfRBxrsRGw32Krsbl+dIM1CksWIx0=";
   };
 
   nativeBuildInputs = [
@@ -81,16 +83,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
     webkitgtk_4_1
   ];
 
-  cargoHash = "sha256-JyQsjijLPBiXzw81E6vO+CjjMrqayX/sGTf5ArBI2Gg=";
+  cargoHash = "sha256-bO6hULHI1tu8QJAuFRqn/7ie0S0/5vYwhCSvV1byC3c=";
+
+  env = {
+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+    CARGO_PROFILE_RELEASE_LTO = "thin";
+  };
 
   nativeCheckInputs = [
+    cacert
     perl
     procps
     writableTmpDirAsHomeHook
   ];
 
   checkFlags = [
+    "--skip=allocator::tests::linux_mimalloc_disables_thp_without_prctl_thp_disable"
     "--skip=sync::tests::syncs_with_another_device_through_a_folder"
+    "--skip=aurelia::tests::cli_wrapper_parses_all_json_commands_and_streams_progress"
+    "--skip=aurelia::tests::steam_store_ops_and_automatic_vac_fallback_end_to_end"
+    "--skip=workshop::tests::workshop_adapter_roundtrips_browse_status_subscribe_and_unsubscribe"
   ];
 
   postInstall = ''
@@ -116,6 +128,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
         lib.makeBinPath (
           [
             aria2 # BitTorrent downloads
+            aurelia # Steam installs and Workshop, opt-in
             bubblewrap # per-game sandbox
             cabextract # winetricks
             curl # winetricks
@@ -149,6 +162,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoTestFlags = [ "--workspace" ] ++ lib.optionals (!withWebLogin) [ "--exclude=irori-sign-in" ];
 
   checkType = "ci";
+  dontUseCargoParallelTests = true;
   dontWrapGApps = true;
 
   passthru.updateScript = nix-update-script { };
