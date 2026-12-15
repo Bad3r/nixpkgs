@@ -2527,6 +2527,10 @@ self: super: with self; {
 
   bitstring = callPackage ../development/python-modules/bitstring { };
 
+  # Only for pyln-proto and pyvex, which still use the bitstring 4 API; remove once
+  # they support bitstring 5.
+  bitstring_4 = callPackage ../development/python-modules/bitstring/4.nix { };
+
   bitstruct = callPackage ../development/python-modules/bitstruct { };
 
   bittensor = callPackage ../development/python-modules/bittensor { };
@@ -3664,6 +3668,8 @@ self: super: with self; {
   compressed-rtf = callPackage ../development/python-modules/compressed-rtf { };
 
   compressed-tensors = callPackage ../development/python-modules/compressed-tensors { };
+
+  comrak = callPackage ../development/python-modules/comrak { };
 
   concord232 = callPackage ../development/python-modules/concord232 { };
 
@@ -6824,6 +6830,8 @@ self: super: with self; {
   gcal-sync = callPackage ../development/python-modules/gcal-sync { };
 
   gcodepy = callPackage ../development/python-modules/gcodepy { };
+
+  gcovr = callPackage ../development/python-modules/gcovr { };
 
   gcp-storage-emulator = callPackage ../development/python-modules/gcp-storage-emulator { };
 
@@ -13224,8 +13232,6 @@ self: super: with self; {
   openwrt-ubus-rpc = callPackage ../development/python-modules/openwrt-ubus-rpc { };
 
   opower = callPackage ../development/python-modules/opower { };
-
-  opsdroid-get-image-size = callPackage ../development/python-modules/opsdroid-get-image-size { };
 
   opt-einsum = callPackage ../development/python-modules/opt-einsum { };
 
@@ -20088,6 +20094,8 @@ self: super: with self; {
   sphinx-last-updated-by-git =
     callPackage ../development/python-modules/sphinx-last-updated-by-git
       { };
+
+  sphinx-lint = callPackage ../development/python-modules/sphinx-lint { };
 
   sphinx-llm = callPackage ../development/python-modules/sphinx-llm { };
 

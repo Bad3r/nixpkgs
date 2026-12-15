@@ -1013,8 +1013,6 @@ with pkgs;
 
   inherit (callPackages ../development/libraries/sdbus-cpp { }) sdbus-cpp sdbus-cpp_2;
 
-  ufolint = with python3Packages; toPythonApplication ufolint;
-
   ventoy-full = ventoy.override {
     withCryptsetup = true;
     withXfs = true;
@@ -1104,36 +1102,6 @@ with pkgs;
 
   fceux-qt5 = fceux.override { ___qtVersion = "5"; };
   fceux-qt6 = fceux.override { ___qtVersion = "6"; };
-
-  ppsspp-sdl =
-    let
-      argset = {
-        enableQt = false;
-        enableVulkan = true;
-        forceWayland = false;
-      };
-    in
-    ppsspp.override argset;
-
-  ppsspp-sdl-wayland =
-    let
-      argset = {
-        enableQt = false;
-        enableVulkan = false; # https://github.com/hrydgard/ppsspp/issues/13845
-        forceWayland = true;
-      };
-    in
-    ppsspp.override argset;
-
-  ppsspp-qt =
-    let
-      argset = {
-        enableQt = true;
-        enableVulkan = false; # https://github.com/hrydgard/ppsspp/issues/11628
-        forceWayland = false;
-      };
-    in
-    ppsspp.override argset;
 
   py65 = with python3.pkgs; toPythonApplication py65;
 
@@ -6669,9 +6637,6 @@ with pkgs;
 
   inherit
     ({
-      kanidm_1_10 = callPackage ../servers/kanidm/1_10.nix {
-        kanidmWithSecretProvisioning = kanidmWithSecretProvisioning_1_10;
-      };
       kanidm_1_11 = callPackage ../servers/kanidm/1_11.nix {
         kanidmWithSecretProvisioning = kanidmWithSecretProvisioning_1_11;
       };
@@ -6679,14 +6644,11 @@ with pkgs;
         kanidmWithSecretProvisioning = kanidmWithSecretProvisioning_1_12;
       };
 
-      kanidmWithSecretProvisioning_1_10 = kanidm_1_10.override { enableSecretProvisioning = true; };
       kanidmWithSecretProvisioning_1_11 = kanidm_1_11.override { enableSecretProvisioning = true; };
       kanidmWithSecretProvisioning_1_12 = kanidm_1_12.override { enableSecretProvisioning = true; };
     })
-    kanidm_1_10
     kanidm_1_11
     kanidm_1_12
-    kanidmWithSecretProvisioning_1_10
     kanidmWithSecretProvisioning_1_11
     kanidmWithSecretProvisioning_1_12
     ;
@@ -8027,10 +7989,6 @@ with pkgs;
     ;
   k3s = k3s_1_36;
 
-  kotatogram-desktop =
-    callPackage ../applications/networking/instant-messengers/telegram/kotatogram-desktop
-      { };
-
   kubectl-convert = kubectl.convert;
 
   linkerd = callPackage ../applications/networking/cluster/linkerd { };
@@ -8473,9 +8431,7 @@ with pkgs;
     timeshift-minimal
     ;
 
-  tlp = callPackage ../tools/misc/tlp {
-    inherit (linuxPackages) x86_energy_perf_policy;
-  };
+  tlp = callPackage ../tools/misc/tlp { };
 
   trustedqsl = tqsl; # Alias added 2019-02-10
 
@@ -8861,9 +8817,7 @@ with pkgs;
     withLibglut = false;
   };
 
-  crawlTiles = callPackage ../by-name/cr/crawl/package.nix {
-    tileMode = true;
-  };
+  crawlTiles = crawl.override { tileMode = true; };
 
   curseofwar-sdl = curseofwar.override {
     withSDL = true;

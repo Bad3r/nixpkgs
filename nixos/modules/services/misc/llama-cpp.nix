@@ -202,6 +202,5 @@ in
 
   meta.maintainers = with lib.maintainers; [
     azahi
-    newam
   ];
 }
