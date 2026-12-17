@@ -24,6 +24,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env = {
     NIX_SYSTEM = stdenv.system;
     RUSTC_BOOTSTRAP = "1";
+    # Fallback when NIX_LD is unset, e.g. in sandboxes that clear the environment and hide /run.
+    DEFAULT_NIX_LD = stdenv.cc.bintools.dynamicLinker;
   };
 
   preCheck = ''
