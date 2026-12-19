@@ -39,6 +39,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-3+etxYdu8GcOfropB3mb27iHXOWLtCCOGlIWm9FqR8o=";
   };
 
+  patches = [
+    # Start the testing thread from an idle source so g_main_loop_quit()
+    # cannot run before g_main_loop_run() sets is_running.
+    ./egg-testing-loop-race.patch
+  ];
+
   nativeBuildInputs = [
     pkg-config
     meson

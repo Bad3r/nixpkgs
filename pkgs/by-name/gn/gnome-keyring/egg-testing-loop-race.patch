@@ -1,0 +1,58 @@
+--- a/egg/egg-testing.c
++++ b/egg/egg-testing.c
+@@ -135,6 +135,11 @@
+ 	return ret;
+ }
+ 
++typedef struct {
++	GMainLoop *loop;
++	GThread *thread;
++} TestingThreadData;
++
+ static gpointer
+ testing_thread (gpointer loop)
+ {
+@@ -144,14 +149,23 @@
+ 	return GINT_TO_POINTER (ret);
+ }
+ 
++static gboolean
++start_testing_thread (gpointer user_data)
++{
++	TestingThreadData *data = user_data;
++	/* Start only after g_main_loop_run() sets is_running to avoid a lost quit. */
++	data->thread = g_thread_new ("testing", testing_thread, data->loop);
++	g_assert (data->thread);
++	return G_SOURCE_REMOVE;
++}
++
+ gint
+ egg_tests_run_in_thread_with_loop (void)
+ {
+-	GThread *thread;
+-	GMainLoop *loop;
++	TestingThreadData data = { 0 };
+ 	gpointer ret;
+ 
+-	loop = g_main_loop_new (NULL, FALSE);
++	data.loop = g_main_loop_new (NULL, FALSE);
+ 	g_cond_init (&wait_condition);
+ 	g_cond_init (&wait_start);
+ 	g_mutex_init (&wait_mutex);
+@@ -159,12 +173,11 @@
+ 	wait_stop_impl = thread_wait_stop;
+ 	wait_until_impl = thread_wait_until;
+ 
+-	thread = g_thread_new ("testing", testing_thread, loop);
+-	g_assert (thread);
++	g_idle_add (start_testing_thread, &data);
+ 
+-	g_main_loop_run (loop);
+-	ret = g_thread_join (thread);
+-	g_main_loop_unref (loop);
++	g_main_loop_run (data.loop);
++	ret = g_thread_join (data.thread);
++	g_main_loop_unref (data.loop);
+ 
+ 	g_cond_clear (&wait_condition);
+ 	g_mutex_clear (&wait_mutex);
