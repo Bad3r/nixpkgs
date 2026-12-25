@@ -832,6 +832,13 @@ stdenv.mkDerivation (finalAttrs: {
 
       sphinxRoot = "Doc";
 
+      # Sphinx evaluates conf.py in Doc but opens the scorer from the source root.
+      ${if passthru.pythonAtLeast "3.14" then "postPatch" else null} = ''
+        substituteInPlace Doc/conf.py \
+          --replace-fail 'html_search_scorer = "tools/static/search_scorer.js"' \
+                         'html_search_scorer = os.path.abspath("tools/static/search_scorer.js")'
+      '';
+
       postInstallSphinx = ''
         mv $out/share/doc/* $out/share/doc/python${pythonVersion}-${version}
       '';
