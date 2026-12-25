@@ -29,6 +29,12 @@ buildPythonPackage rec {
       url = "https://github.com/wbond/oscrypto/commit/3865f5d528740aa1205d16ddbee84c5b48aeb078.patch";
       hash = "sha256-lQGoPM7EicwCPWapEDkqWEqMqXk4tijiImxndcDFqY4=";
     })
+
+    (fetchpatch {
+      # Avoid rounding sub-millisecond timings down to zero.
+      url = "https://github.com/wbond/oscrypto/commit/144c12195001b08b9ccecb8a3fd041d22ae24474.patch";
+      hash = "sha256-pd9EmXCcveINH8NRUxUmXuBDNbsarH+yIjDF+xl5Vm8=";
+    })
   ];
 
   postPatch = ''
