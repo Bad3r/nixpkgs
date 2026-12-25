@@ -86,7 +86,10 @@ stdenv.mkDerivation rec {
     ./fix-cpp-build.patch
     # 1.28.5 dropped pipcl.py and now tries to install it with pip.
     ./disable-autovenv.patch
-  ];
+  ]
+  # libclang 23 can return a forward declaration even for a defined struct.
+  # Its cursor children also include unnamed records alongside their fields.
+  ++ lib.optional enableCxx ./resolve-struct-definitions.patch;
 
   postPatch = ''
     substituteInPlace Makerules --replace-fail "(shell pkg-config" "(shell $PKG_CONFIG"
