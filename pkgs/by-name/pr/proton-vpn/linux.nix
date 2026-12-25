@@ -15,7 +15,7 @@
   withSplitTunneling ? false,
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "proton-vpn";
+  pname = "proton-vpn-gtk-app";
   version = "4.22.0";
   pyproject = true;
 
