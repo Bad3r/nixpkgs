@@ -53,6 +53,9 @@ buildPythonPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/packages/markitdown";
 
+  # https://github.com/microsoft/markitdown/issues/120
+  patches = [ ./pdf-word-spacing.patch ];
+
   build-system = [ hatchling ];
 
   pythonRelaxDeps = [

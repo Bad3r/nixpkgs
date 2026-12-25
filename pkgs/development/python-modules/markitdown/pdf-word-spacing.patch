@@ -1,0 +1,154 @@
+Keep words apart in PDFs that hold gaps instead of space characters
+
+Word gaps of LaTeX output are about 2.5 points wide, below the fixed tolerance
+of 3 points, so its words ran together. Split words at a gap relative to the
+font size instead, and join close ones with a space, so that table columns are
+found as before.
+
+--- a/src/markitdown/converters/_pdf_converter.py
++++ b/src/markitdown/converters/_pdf_converter.py
+@@ -117,6 +117,32 @@
+     return "\n".join(md)
+ 
+ 
++def _extract_segments(page: Any) -> list[dict]:
++    """
++    Extract runs of words that belong to one cell or phrase.
++
++    Many PDFs, LaTeX output among them, contain no space characters: a gap of
++    about a quarter of the font size stands for one. Words are therefore split
++    at gaps relative to the font size, and words at most 3 points apart are
++    joined again with a space, so that a wider gap still separates columns.
++    """
++    segments: list[dict] = []
++    for word in page.extract_words(
++        keep_blank_chars=True, x_tolerance_ratio=0.15, y_tolerance=3
++    ):
++        last = segments[-1] if segments else None
++        if (
++            last is not None
++            and abs(word["top"] - last["top"]) <= 3
++            and 0 <= word["x0"] - last["x1"] <= 3
++        ):
++            last["text"] = last["text"].rstrip() + " " + word["text"].lstrip()
++            last["x1"] = word["x1"]
++        else:
++            segments.append(dict(word))
++    return segments
++
++
+ def _extract_form_content_from_words(page: Any) -> str | None:
+     """
+     Extract form-style content from a PDF page by analyzing word positions.
+@@ -129,7 +155,7 @@
+     Returns None if the page doesn't appear to be a form-style document,
+     indicating that pdfminer should be used instead for better text spacing.
+     """
+-    words = page.extract_words(keep_blank_chars=True, x_tolerance=3, y_tolerance=3)
++    words = _extract_segments(page)
+     if not words:
+         return None
+ 
+@@ -403,7 +429,7 @@
+     This function is designed for structured tabular data (like invoices),
+     not for multi-column text layouts in scientific documents.
+     """
+-    words = page.extract_words(keep_blank_chars=True, x_tolerance=3, y_tolerance=3)
++    words = _extract_segments(page)
+     if not words:
+         return []
+ 
+@@ -559,7 +585,7 @@
+                             markdown_chunks.append(page_content)
+                     else:
+                         plain_page_indices.append(page_idx)
+-                        text = page.extract_text()
++                        text = page.extract_text(x_tolerance_ratio=0.15)
+                         if text and text.strip():
+                             markdown_chunks.append(text.strip())
+ 
+--- a/tests/test_pdf_word_spacing.py
++++ b/tests/test_pdf_word_spacing.py
+@@ -0,0 +1,82 @@
++#!/usr/bin/env python3 -m pytest
++"""Words of PDFs that hold gaps instead of space characters stay apart."""
++
++import io
++
++from markitdown import MarkItDown, StreamInfo
++
++FONT_SIZE = 10
++# In thousandths of the font size: a gap of 2.5 points, as LaTeX sets it.
++WORD_GAP = 250
++
++
++def _text(x: int, y: int, words: str) -> str:
++    shown = f" -{WORD_GAP} ".join(f"({word})" for word in words.split())
++    return f"BT /F1 {FONT_SIZE} Tf {x} {y} Td [{shown}] TJ ET"
++
++
++def _pdf(pages: list[list[str]]) -> bytes:
++    """Return a PDF with one content stream for each page."""
++    kids = " ".join(f"{4 + 2 * i} 0 R" for i in range(len(pages)))
++    objects = [
++        "<< /Type /Catalog /Pages 2 0 R >>",
++        f"<< /Type /Pages /Kids [{kids}] /Count {len(pages)} >>",
++        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
++    ]
++    for i, texts in enumerate(pages):
++        stream = "\n".join(texts)
++        objects.append(
++            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
++            f"/Resources << /Font << /F1 3 0 R >> >> /Contents {5 + 2 * i} 0 R >>"
++        )
++        objects.append(f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream")
++    out = b"%PDF-1.4\n"
++    offsets = []
++    for number, body in enumerate(objects, 1):
++        offsets.append(len(out))
++        out += f"{number} 0 obj\n{body}\nendobj\n".encode()
++    xref = len(out)
++    out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode()
++    out += b"".join(f"{offset:010} 00000 n \n".encode() for offset in offsets)
++    out += (
++        f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\n"
++        f"startxref\n{xref}\n%%EOF\n"
++    ).encode()
++    return out
++
++
++TABLE = [
++    _text(x, 700 - 20 * row, cell)
++    for row, cells in enumerate(
++        [
++            ("Model name", "Training cost", "Test score"),
++            ("Small model", "Two days", "High enough"),
++            ("Large model", "Ten days", "Very high"),
++            ("Huge model", "Many days", "Even higher"),
++        ]
++    )
++    for x, cell in zip((72, 250, 430), cells)
++]
++
++
++def _convert(pages: list[list[str]]) -> str:
++    result = MarkItDown().convert_stream(
++        io.BytesIO(_pdf(pages)), stream_info=StreamInfo(extension=".pdf")
++    )
++    return result.markdown
++
++
++def test_table_cells_keep_word_spaces() -> None:
++    markdown = _convert([TABLE])
++    rows = [
++        [cell.strip() for cell in line.strip("|").split("|")]
++        for line in markdown.splitlines()
++        if line.startswith("|")
++    ]
++    assert ["Large model", "Ten days", "Very high"] in rows
++
++
++def test_plain_page_beside_a_table_page_keeps_word_spaces() -> None:
++    prose = "This page holds one line of prose"
++    markdown = _convert([TABLE, [_text(72, 700, prose)]])
++    assert markdown.endswith(prose)
