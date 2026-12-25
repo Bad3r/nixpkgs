@@ -4,6 +4,7 @@
   pythonAtLeast,
   pythonOlder,
   fetchFromGitHub,
+  fetchpatch2,
   isPyPy,
 
   # build-system
@@ -39,12 +40,15 @@
   breathe,
 }:
 
+let
+  isPython312 = pythonAtLeast "3.12" && pythonOlder "3.13";
+in
 buildPythonPackage rec {
   pname = "sphinx";
-  version = "9.2.0";
+  version = if isPython312 then "9.1.0" else "9.2.0";
   pyproject = true;
 
-  disabled = pythonOlder "3.13";
+  disabled = pythonOlder "3.12";
 
   src = fetchFromGitHub {
     owner = "sphinx-doc";
@@ -57,8 +61,22 @@ buildPythonPackage rec {
       mv tests/roots/test-images/{testimäge,testimæge}.png
       sed -i 's/testimäge/testimæge/g' tests/{test_build*.py,roots/test-images/index.rst}
     '';
-    hash = "sha256-+rtGXOc8U2hd0Z1N8Y+ZucdgYFpppequSZ8ph6jB8dA=";
+    hash =
+      if isPython312 then
+        "sha256-PgqjCeyHOhWtZjyzSZyvsPT0Q7yRyNDiW3x1fQq0K+8="
+      else
+        "sha256-+rtGXOc8U2hd0Z1N8Y+ZucdgYFpppequSZ8ph6jB8dA=";
   };
+
+  patches = lib.optionals isPython312 [
+    (fetchpatch2 {
+      name = "fix-test-stemmer.patch";
+      url = "https://github.com/sphinx-doc/sphinx/commit/c01b0eb640bbc3dbd8141f3ea08df9edaa78ab2c.patch?full_index=1";
+      hash = "sha256-Zi2WoYMSRg2xvbocj9XhEmXPAEebBokl9XyuSEpDaF0=";
+    })
+    # https://github.com/sphinx-doc/sphinx/pull/14611
+    ./pygments-2.21.0-compat.patch
+  ];
 
   build-system = [ flit-core ];
 
