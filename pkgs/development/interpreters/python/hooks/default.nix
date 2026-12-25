@@ -176,6 +176,14 @@ in
         inherit pythonCheckInterpreter;
       };
       passthru = {
+        disableTestsWithoutIPv6 = tests: ''
+
+          ipv6Enabled=$(${pythonCheckInterpreter} -c 'from test.support.socket_helper import IPV6_ENABLED; print(IPV6_ENABLED)')
+          if [[ $ipv6Enabled == False ]]; then
+            echo 'Skipping IPv6 tests because IPv6 loopback is unavailable'
+            disabledTests+=(${lib.escapeShellArgs tests})
+          fi
+        '';
         tests = {
           basic = objprint.overridePythonAttrs (previousPythonAttrs: {
             pname = "test-pytestCheckHook-basic-${previousPythonAttrs.pname}";

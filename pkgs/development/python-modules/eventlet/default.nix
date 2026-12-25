@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  pythonOlder,
 
   # build-system
   hatch-vcs,
@@ -54,12 +55,17 @@ buildPythonPackage rec {
   # most tests also fail/flake on Darwin
   doCheck = !isPyPy && !stdenv.hostPlatform.isDarwin;
 
-  preCheck = lib.optionalString doCheck ''
-    echo "nameserver 127.0.0.1" > resolv.conf
-    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf)
+  preCheck =
+    lib.optionalString doCheck ''
+      echo "nameserver 127.0.0.1" > resolv.conf
+      export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf)
 
-    export EVENTLET_IMPORT_VERSION_ONLY=0
-  '';
+      export EVENTLET_IMPORT_VERSION_ONLY=0
+    ''
+    # The greendns tests mock recvfrom but still send to ::1.
+    + lib.optionalString (doCheck && pythonOlder "3.13") (
+      pytestCheckHook.disableTestsWithoutIPv6 [ "test_udp_ipv6" ]
+    );
 
   disabledTests = [
     # AssertionError: Expected single line "pass" in stdout
