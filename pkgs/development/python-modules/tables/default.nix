@@ -51,6 +51,13 @@ buildPythonPackage (finalAttrs: {
       includes = [ "hdf5-blosc2/src/blosc2_filter.c" ];
       hash = "sha256-TgUWNuTHZucI2skqPZY/JMumT4m3fePWyGP7oLn2ukI=";
     })
+    # Report the allocated Blosc2 buffer size for HDF5 >= 2.2.
+    (fetchpatch {
+      name = "hdf5-2.2-blosc2-filter.patch";
+      url = "https://github.com/PyTables/PyTables/commit/ff91a0d31b3906f3b9001dfb822c33eca7d575b0.patch";
+      includes = [ "hdf5-blosc2/src/blosc2_filter.c" ];
+      hash = "sha256-Ks5lBVo3rKMiU5yAfVG2e4yXfH7XJpk1dKJ1zDXykdg=";
+    })
   ];
 
   build-system = [
