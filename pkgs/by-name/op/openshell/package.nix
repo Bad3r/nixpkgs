@@ -16,6 +16,22 @@
   z3,
 }:
 
+let
+  # Z3 5.5.0's theory_nseq solver returns `unknown` (`incomplete (theory nseq)`)
+  # on satisfiable path-containment queries in openshell-prover (for example
+  # `endpoint_selector_single_star_crosses_path_separators`), whereas 5.4.1
+  # solves them as `sat`. Pin Z3 to 5.4.1 for openshell until upstream Z3
+  # fixes the regression (see https://github.com/Z3Prover/z3/issues/12040).
+  z3_5_4_1 = z3.overrideAttrs (finalAttrs: {
+    version = "5.4.1";
+    src = fetchFromGitHub {
+      owner = "Z3Prover";
+      repo = "z3";
+      rev = "z3-${finalAttrs.version}";
+      hash = "sha256-wac7ZB8HOFxcw5fdOfWu8wiMHFQ/z+dLMJE4Q32xbsI=";
+    };
+  });
+in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "openshell";
   version = "0.1.6";
@@ -37,7 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     aws-lc
     sqlite
-    z3
+    z3_5_4_1
   ];
 
   nativeCheckInputs = [
@@ -73,12 +89,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
-  passthru.updateScript = nix-update-script {
-    # skip the rolling `dev` prerelease
-    extraArgs = [
-      "--version-regex"
-      "^v([0-9]+\\.[0-9]+\\.[0-9]+)$"
-    ];
+  passthru = {
+    z3 = z3_5_4_1;
+    updateScript = nix-update-script {
+      # skip the rolling `dev` prerelease
+      extraArgs = [
+        "--version-regex"
+        "^v([0-9]+\\.[0-9]+\\.[0-9]+)$"
+      ];
+    };
   };
 
   meta = {

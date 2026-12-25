@@ -11,7 +11,6 @@
   openssh,
   pkg-config,
   sqlite,
-  z3,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -27,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     aws-lc
     sqlite
-    z3
+    openshell.z3
   ];
 
   nativeCheckInputs = [
