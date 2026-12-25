@@ -71,6 +71,11 @@ buildPythonPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";
 
+  patches = [
+    # https://github.com/run-llama/llama_index/pull/24260
+    ./pydantic-2.14-compat.patch
+  ];
+
   # llama_index.core.utils looks up NLTK and tiktoken data in _static, the
   # directories upstream's wheel bundles, and downloads whatever is missing.
   postPatch = ''
