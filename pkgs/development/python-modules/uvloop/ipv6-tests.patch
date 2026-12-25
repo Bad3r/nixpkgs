@@ -1,0 +1,28 @@
+--- a/uvloop/_testbase.py
++++ b/uvloop/_testbase.py
+@@ -336,12 +336,10 @@
+ def has_IPv6():
+-    server_sock = socket.socket(socket.AF_INET6)
+-    with server_sock:
+-        try:
++    try:
++        with socket.socket(socket.AF_INET6) as server_sock:
+             server_sock.bind(('::1', 0))
+-        except OSError:
+-            return False
+-        else:
+-            return True
++    except OSError:
++        return False
++    return True
+-
+-
++
++
+ has_IPv6 = has_IPv6()
+--- a/tests/test_udp.py
++++ b/tests/test_udp.py
+@@ -141,2 +141,3 @@
++    @unittest.skipUnless(tb.has_IPv6, 'no IPv6')
+     def test_create_datagram_endpoint_ipv6_family(self):
+         class TestMyDatagramProto(MyDatagramProto):

@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  pythonOlder,
 
   # build-system
   cython,
@@ -28,6 +29,8 @@ buildPythonPackage rec {
     tag = "v${version}";
     hash = "sha256-EfRhUx701JO0DR2VWKtCqjK5sbDwWc/6hW+mTcEWqQE=";
   };
+
+  patches = lib.optionals (pythonOlder "3.13") [ ./ipv6-tests.patch ];
 
   postPatch = ''
     rm -rf vendor
