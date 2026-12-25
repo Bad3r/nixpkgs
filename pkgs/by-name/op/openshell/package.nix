@@ -7,7 +7,6 @@
   versionCheckHook,
   writableTmpDirAsHomeHook,
   cacert,
-  coreutils,
   gitMinimal,
   nix-update-script,
   openssh,
@@ -21,7 +20,7 @@ let
   # on satisfiable path-containment queries in openshell-prover (for example
   # `endpoint_selector_single_star_crosses_path_separators`), whereas 5.4.1
   # solves them as `sat`. Pin Z3 to 5.4.1 for openshell until upstream Z3
-  # fixes the regression (see https://github.com/Z3Prover/z3/issues/12040).
+  # fixes the regression (see https://github.com/Z3Prover/z3/issues/12280).
   z3_5_4_1 = z3.overrideAttrs (finalAttrs: {
     version = "5.4.1";
     src = fetchFromGitHub {
@@ -34,16 +33,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "openshell";
-  version = "0.1.6";
+  version = "0.1.14";
 
   src = fetchFromGitHub {
-    owner = "NVIDIA";
-    repo = "OpenShell";
+    owner = "ai-openshell";
+    repo = "openshell";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/XVZdlCLTmWSwGUVbZtkJxej5LfFa3hJR+gNlInOajA=";
+    hash = "sha256-a6xQKPAs708/WuQyYRyzNvgW4IIW1cNt/yZWAsj0k4U=";
   };
 
-  cargoHash = "sha256-6AhTv+3ISJGWqDd4Kn3O6X/thF7O0LLeeUrJGFaJI8k=";
+  cargoHash = "sha256-RlAOoAdIEQ5esB5CazZFu1uKgtoZBgkSva3akJfroy4=";
 
   nativeBuildInputs = [
     pkg-config
@@ -67,17 +66,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # fill in package version to Cargo
     substituteInPlace Cargo.toml \
       --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
-    # only build openshell-cli crate
-    substituteInPlace Cargo.toml \
-      --replace-fail 'members = ["crates/*"]' 'members = ["crates/openshell-cli"]'
-    # test fixtures exec tools at FHS paths absent from the build sandbox
-    substituteInPlace crates/openshell-core/src/e2fsprogs.rs \
-      --replace-fail '/bin/sleep' '${lib.getExe' coreutils "sleep"}' \
-      --replace-fail '/bin/dd' '${lib.getExe' coreutils "dd"}'
     # z3 5.4.1 can exceed the 5s runtime_parity timeout under parallel test load
     substituteInPlace crates/openshell-prover/tests/runtime_parity.rs \
       --replace-fail 'Duration::from_secs(5)' 'Duration::from_secs(30)'
   '';
+
+  cargoBuildFlags = [
+    "--package"
+    "openshell-cli"
+  ];
+  # also run openshell-prover tests to exercise the pinned z3 solver
+  cargoTestFlags = finalAttrs.cargoBuildFlags ++ [
+    "--package"
+    "openshell-prover"
+  ];
 
   env = {
     # docker image tag baked in at compile time, must match binary version
@@ -85,6 +87,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   doCheck = !stdenv.hostPlatform.isDarwin;
+
+  checkFlags = [
+    # Build hosts booted with ipv6.disable=1 have no AF_INET6 loopback (EAFNOSUPPORT)
+    "--skip=auth::tests::browser_flow_advertises_ipv6_loopback_callback_host"
+    "--skip=callback::tests::ipv6_callback_is_reachable_at_advertised_host"
+    "--skip=callback::tests::ipv6_loopback_bind_address_is_supported"
+    "--skip=oidc_auth::tests::browser_flow_redirect_uri_follows_ipv6_bind"
+    "--skip=oidc_auth::tests::browser_flow_redirect_uri_uses_ipv6_loopback_for_wildcard_v6_bind"
+  ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
@@ -101,9 +112,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   meta = {
-    changelog = "https://github.com/NVIDIA/OpenShell/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/ai-openshell/openshell/releases/tag/v${finalAttrs.version}";
     description = "The safe, private runtime for autonomous AI agents.";
-    homepage = "https://docs.nvidia.com/openshell/index.html";
+    homepage = "https://docs.nvidia.com/openshell/latest/";
     license = lib.licenses.asl20;
     longDescription = ''
       NVIDIA OpenShell is an open source runtime to build and deploy autonomous,
@@ -112,7 +123,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       see and do, and where inference goes. It enables claws to run in isolated
       sandboxes, with fine-grained control over privacy and security.
     '';
-    maintainers = with lib.maintainers; [ wishstudio ];
+    maintainers = with lib.maintainers; [
+      bad3r
+      wishstudio
+    ];
     mainProgram = "openshell";
     platforms = lib.platforms.all;
   };

@@ -17,6 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "openshell-gateway";
   # the gateway embeds the image tag, so it must match the CLI release
   inherit (openshell) version src cargoHash;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     pkg-config
@@ -61,7 +62,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   meta = {
     inherit (openshell.meta) homepage license maintainers;
-    changelog = "https://github.com/NVIDIA/OpenShell/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/ai-openshell/openshell/releases/tag/v${finalAttrs.version}";
     description = "Control plane that runs OpenShell sandboxes, built without telemetry";
     mainProgram = "openshell-gateway";
     platforms = lib.platforms.linux;
