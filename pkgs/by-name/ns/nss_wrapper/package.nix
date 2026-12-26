@@ -20,6 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
 
+  cmakeFlags = [
+    # The destructor frees the libc bindings while other threads can still be in
+    # a wrapped call, so a threaded program that preloads the library sometimes
+    # segfaults on exit.
+    (lib.cmakeBool "HAVE_DESTRUCTOR_ATTRIBUTE" false)
+  ];
+
   meta = {
     description = "Wrapper for the user, group and hosts NSS API";
     mainProgram = "nss_wrapper.pl";
