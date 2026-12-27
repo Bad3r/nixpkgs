@@ -21,7 +21,7 @@
   docbook_xml_dtd_43,
   gnome,
   nixosTests,
-  useWrappedDaemon ? true,
+  useWrappedDaemon ? false,
   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
 }:
 

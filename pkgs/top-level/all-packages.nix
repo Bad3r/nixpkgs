@@ -2364,8 +2364,6 @@ with pkgs;
     pinentry-all
     ;
 
-  pinentry_mac = callPackage ../tools/security/pinentry/mac.nix { };
-
   plan9port = callPackage ../tools/system/plan9port {
     inherit (darwin) DarwinTools;
   };
@@ -2382,6 +2380,7 @@ with pkgs;
     pnpm_10_29_2
     pnpm_10_34_0
     pnpm_10
+    pnpm_11_27_0
     pnpm_11
     pnpm_12
     ;
@@ -5925,8 +5924,6 @@ with pkgs;
     haskellLib = haskell.lib.compose;
   };
 
-  redland = librdf_redland; # added 2018-04-25
-
   qadwaitadecorations-qt6 = callPackage ../by-name/qa/qadwaitadecorations/package.nix {
     useQt6 = true;
   };
@@ -9022,20 +9019,6 @@ with pkgs;
   pantheon = recurseIntoAttrs (callPackage ../desktops/pantheon { });
 
   xfce = recurseIntoAttrs (callPackage ../desktops/xfce { });
-
-  inherit
-    (callPackages ../applications/misc/redshift {
-      inherit (python3Packages)
-        python
-        pygobject3
-        pyxdg
-        wrapPython
-        ;
-      geoclue = geoclue2;
-    })
-    redshift
-    gammastep
-    ;
 
   ### SCIENCE/CHEMISTY
 
