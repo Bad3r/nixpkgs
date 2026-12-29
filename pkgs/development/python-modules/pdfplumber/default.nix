@@ -7,7 +7,6 @@
   jupyterlab,
   nbexec,
   pandas,
-  pandas-stubs,
   pdfminer-six,
   pillow,
   pypdfium2,
@@ -43,7 +42,6 @@ buildPythonPackage rec {
     jupyterlab
     nbexec
     pandas
-    pandas-stubs
     pytest-cov-stub
     pytest-parallel
     pytestCheckHook
