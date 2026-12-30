@@ -314,6 +314,10 @@ with pkgs;
 
   buildLakePackage = callPackage ../build-support/lake { };
 
+  buku-with-server = buku.override {
+    withServer = true;
+  };
+
   cameractrls-gtk4 = cameractrls.override { withGtk = 4; };
 
   cameractrls-gtk3 = cameractrls.override { withGtk = 3; };
@@ -331,8 +335,6 @@ with pkgs;
   dhallToNix = callPackage ../build-support/dhall/to-nix.nix { };
 
   dinghy = with python3Packages; toPythonApplication dinghy;
-
-  djgpp = djgpp_i586;
 
   dnf-plugins-core = with python3Packages; toPythonApplication dnf-plugins-core;
 
@@ -1095,10 +1097,6 @@ with pkgs;
   winetricks = callPackage ../applications/emulators/wine/winetricks.nix { };
 
   ### APPLICATIONS/EMULATORS/RETROARCH
-
-  dolphin-emu-primehack = callPackage ../by-name/do/dolphin-emu/package.nix {
-    dolphinVariant = "primehack";
-  };
 
   libretro = recurseIntoAttrs (callPackage ../by-name/li/libretroPackages/packages.nix { });
 
@@ -2727,10 +2725,6 @@ with pkgs;
   binaryen = callPackage ../development/compilers/binaryen {
     nodejs = nodejs-slim;
     inherit (python3Packages) filecheck;
-  };
-
-  codon = callPackage ../development/compilers/codon {
-    inherit (llvmPackages) lld stdenv;
   };
 
   colmapWithCuda = colmap.override { cudaSupport = true; };
@@ -6750,6 +6744,7 @@ with pkgs;
     mariadb_1011
     mariadb_114
     mariadb_118
+    mariadb_123
     ;
   mariadb = mariadb_114;
   mariadb-embedded = mariadb.override { withEmbedded = true; };
@@ -7349,8 +7344,6 @@ with pkgs;
     docbook-xsl-nons
     docbook-xsl-ns
     ;
-
-  documentation-highlighter = callPackage ../misc/documentation-highlighter { };
 
   moeli = eduli;
 
