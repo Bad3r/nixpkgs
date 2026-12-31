@@ -42,6 +42,8 @@ lib.makeScope newScope (self: {
 
   bluemsx = self.callPackage ./cores/bluemsx.nix { };
 
+  boytacean = self.callPackage ./cores/boytacean.nix { };
+
   bsnes = self.callPackage ./cores/bsnes.nix { };
 
   bsnes-hd = self.callPackage ./cores/bsnes-hd.nix { };
@@ -69,6 +71,8 @@ lib.makeScope newScope (self: {
   easyrpg = self.callPackage ./cores/easyrpg.nix { };
 
   eightyone = self.callPackage ./cores/eightyone.nix { };
+
+  eka2l1 = self.callPackage ./cores/eka2l1.nix { };
 
   emuscv = self.callPackage ./cores/emuscv.nix { };
 
@@ -118,6 +122,8 @@ lib.makeScope newScope (self: {
 
   jollycv = self.callPackage ./cores/jollycv.nix { };
 
+  lutro = self.callPackage ./cores/lutro.nix { };
+
   mame = self.callPackage ./cores/mame.nix { };
 
   mame2000 = self.callPackage ./cores/mame2000.nix { };
@@ -162,11 +168,15 @@ lib.makeScope newScope (self: {
 
   o2em = self.callPackage ./cores/o2em.nix { };
 
+  oberon = self.callPackage ./cores/oberon.nix { };
+
   openlara = self.callPackage ./cores/openlara.nix { };
 
   opera = self.callPackage ./cores/opera.nix { };
 
   panda3ds = self.callPackage ./cores/panda3ds.nix { };
+
+  parallel-dc = self.callPackage ./cores/parallel-dc.nix { };
 
   parallel-n64 = self.callPackage ./cores/parallel-n64.nix { };
 
@@ -225,6 +235,8 @@ lib.makeScope newScope (self: {
 
   stella2014 = self.callPackage ./cores/stella2014.nix { };
 
+  superbroswar = self.callPackage ./cores/superbroswar.nix { };
+
   swanstation = self.callPackage ./cores/swanstation.nix { };
 
   tgbdual = self.callPackage ./cores/tgbdual.nix { };
@@ -266,6 +278,8 @@ lib.makeScope newScope (self: {
   vice-xvic = self.callPackage ./cores/vice.nix { type = "xvic"; };
 
   virtualjaguar = self.callPackage ./cores/virtualjaguar.nix { };
+
+  vita3k = self.callPackage ./cores/vita3k.nix { };
 
   x1 = self.callPackage ./cores/x1.nix { };
 

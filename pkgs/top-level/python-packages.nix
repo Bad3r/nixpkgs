@@ -16718,8 +16718,6 @@ self: super: with self; {
 
   pysindy = callPackage ../development/python-modules/pysindy { };
 
-  pysingleton = callPackage ../development/python-modules/pysingleton { };
-
   pyskyqhub = callPackage ../development/python-modules/pyskyqhub { };
 
   pyskyqremote = callPackage ../development/python-modules/pyskyqremote { };
@@ -18660,6 +18658,8 @@ self: super: with self; {
   responses = callPackage ../development/python-modules/responses { };
 
   respx = callPackage ../development/python-modules/respx { };
+
+  respx2 = callPackage ../development/python-modules/respx2 { };
 
   restfly = callPackage ../development/python-modules/restfly { };
 
@@ -23167,10 +23167,6 @@ self: super: with self; {
   webthing = callPackage ../development/python-modules/webthing { };
 
   webthing-ws = callPackage ../development/python-modules/webthing-ws { };
-
-  weconnect = callPackage ../development/python-modules/weconnect { };
-
-  weconnect-mqtt = callPackage ../development/python-modules/weconnect-mqtt { };
 
   weheat = callPackage ../development/python-modules/weheat { };
 
