@@ -13,16 +13,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   inherit (openshell) version;
   __structuredAttrs = true;
 
-  # The desktop repository has no release tags. Use the commit whose Cargo.lock
-  # pins the openshell crates to the tag of the packaged gateway.
   src = fetchFromGitHub {
     owner = "ai-openshell";
     repo = "desktop";
-    rev = "a3843cb1cce87f50683cc5cda7e37bec01b6697a";
-    hash = "sha256-NCwF7zsptbTGw5684IdB/MF+lL+JfYJZTNbFFWq21Cw=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-pRPqkd2G21etOanedeWk0xOyfe3rgVVdsDTx6zluqQY=";
   };
 
-  cargoHash = "sha256-wnPgu6u3M/ZZ1FKPdy7LbJ+Da09qswzCry1QDd4IET4=";
+  cargoHash = "sha256-9vMLUJ37L/qR+bog0vkARw9wac5cOnfSNFCKLQrFDlM=";
 
   nativeBuildInputs = [
     pkg-config

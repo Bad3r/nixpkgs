@@ -33,16 +33,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "openshell";
-  version = "0.1.14";
+  version = "0.1.15";
 
   src = fetchFromGitHub {
     owner = "ai-openshell";
     repo = "openshell";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-a6xQKPAs708/WuQyYRyzNvgW4IIW1cNt/yZWAsj0k4U=";
+    hash = "sha256-rV7ZdjNcaGWcDr61op9wn4HPdM97qlBH/4Nmq6w/fUg=";
   };
 
-  cargoHash = "sha256-RlAOoAdIEQ5esB5CazZFu1uKgtoZBgkSva3akJfroy4=";
+  cargoHash = "sha256-B6wKFS9YjPAgHMaVJF73U6GSy20kBpMRoGScoevxThE=";
 
   nativeBuildInputs = [
     pkg-config
